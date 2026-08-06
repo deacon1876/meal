@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>삼성본관 룸 있는 식당 지도 | 비즈니스 회식·접대 가이드</title>
+<meta name="description" content="삼성본관(태평로) 기준 도보권 프라이빗 룸 보유 식당을 지도와 목록으로 찾아보세요." />
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Song+Myung&display=swap" rel="stylesheet">
+<link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css" />
+
+<link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+<a class="skip-link" href="#map">지도로 바로가기</a>
+
+<header class="header">
+  <div class="header__inner container">
+    <div class="header__text">
+      <p class="eyebrow">삼성본관 · 태평로 도보권</p>
+      <h1 class="title">룸 있는 식당 지도</h1>
+      <p class="subtitle">비즈니스 회식·접대용 프라이빗 룸 보유 식당 22곳.<br />리서치 기준 2026.08.06 — 방문 전 전화로 룸 예약을 재확인하세요.</p>
+    </div>
+
+    <div class="header__rings" aria-hidden="true">
+      <svg viewBox="0 0 220 220" width="220" height="220">
+        <circle cx="110" cy="110" r="100" fill="none" stroke="#2A1C3C" stroke-opacity="0.28" stroke-width="1.4" stroke-dasharray="4 5"/>
+        <circle cx="110" cy="110" r="62" fill="none" stroke="#2A1C3C" stroke-opacity="0.4" stroke-width="1.4" stroke-dasharray="4 5"/>
+        <text x="110" y="4" text-anchor="middle" font-size="10" fill="#2A1C3C" opacity="0.55" font-family="Pretendard, sans-serif">도보 10분</text>
+        <text x="110" y="52" text-anchor="middle" font-size="10" fill="#2A1C3C" opacity="0.6" font-family="Pretendard, sans-serif">도보 5분</text>
+        <circle cx="110" cy="110" r="5" fill="#6B2D8C"/>
+        <circle cx="110" cy="110" r="9" fill="none" stroke="#6B2D8C" stroke-width="1.4"/>
+        <text x="110" y="132" text-anchor="middle" font-size="11" fill="#6B2D8C" font-weight="600" font-family="Song Myung, serif">삼성본관</text>
+      </svg>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="controls container">
+    <form id="search-form" class="search" role="search">
+      <input
+        id="search-input"
+        type="text"
+        name="q"
+        placeholder="식당 이름, 메뉴, 주소로 검색 (예: 한우, 룸, 시청)"
+        autocomplete="off"
+      />
+      <button type="submit">검색</button>
+    </form>
+
+    <div class="chip-row" role="tablist" aria-label="카테고리 필터">
+      <button class="chip is-active" data-category="전체">전체</button>
+      <button class="chip" data-category="한우/고기">한우/고기</button>
+      <button class="chip" data-category="한정식">한정식</button>
+      <button class="chip" data-category="중식">중식</button>
+      <button class="chip" data-category="일식">일식</button>
+      <button class="chip" data-category="기타">기타</button>
+    </div>
+
+    <div class="chip-row" role="tablist" aria-label="도보 거리 및 룸 확실도 필터">
+      <button class="chip chip--outline is-active" data-walk="all">거리 전체</button>
+      <button class="chip chip--outline" data-walk="5">도보 5분 이내</button>
+      <button class="chip chip--outline" data-walk="10">도보 10분 이내</button>
+      <span class="chip-divider" aria-hidden="true"></span>
+      <button class="chip chip--room is-active" data-room="all">룸 확실도 전체</button>
+      <button class="chip chip--room" data-room="certain">룸 확실</button>
+      <button class="chip chip--room" data-room="partial">룸 부분적</button>
+      <button class="chip chip--room" data-room="unclear">룸 불명확</button>
+    </div>
+  </section>
+
+  <section class="layout container">
+    <div id="map" class="map"></div>
+
+    <aside class="list-panel">
+      <div class="list-panel__header">
+        <h2>식당 <span id="result-count">0</span>곳</h2>
+        <p class="list-panel__hint">카드를 클릭하면 지도에서 위치를 보여줘요.</p>
+      </div>
+      <ul id="restaurant-list" class="list"></ul>
+    </aside>
+  </section>
+
+  <p class="disclaimer container">
+    ⚠ 삼성본관(서울 중구 세종대로 55) 도보권 프라이빗 룸 식당 리서치 리포트를 기준으로 구성했습니다. 좌표는 도로명 주소
+    기반 추정치이며 실제 지도 위치와 다를 수 있습니다("위치 추정" 표기). 룸 좌석은 대부분 예약 필수이며 최소 인원·룸차지가
+    붙을 수 있습니다. <strong>영업시간·가격·룸 보유 여부는 방문 전 반드시 전화로 재확인해주세요.</strong>
+  </p>
+</main>
+
+<footer class="footer container">
+  <p>삼성본관 룸 있는 식당 지도 · 비즈니스 회식·접대 가이드 · 리서치 기준 2026.08.06</p>
+</footer>
+
+<!--
+  카카오맵 JavaScript SDK
+  1) https://developers.kakao.com 에서 애플리케이션을 생성하고 "JavaScript 키"를 발급받으세요. (REST API 키 아님)
+  2) 내 애플리케이션 > 앱 설정 > 플랫폼 > Web 에 로컬 및 배포 도메인을 모두 등록하세요.
+     예) http://localhost:5500, https://your-id.github.io
+  3) 아래 YOUR_KAKAO_JAVASCRIPT_KEY 를 발급받은 키로 교체하세요.
+-->
+<script
+  src="https://dapi.kakao.com/v2/maps/sdk.js?appkey=ff00f99607a6b3aadf5e3e8a9e57e42a&autoload=false&libraries=services"
+></script>
+
+<script src="js/data.js"></script>
+<script src="js/map.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
